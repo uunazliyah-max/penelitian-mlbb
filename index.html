@@ -1,157 +1,860 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Kuesioner Penelitian Mobile Legends</title>
-<style>
-:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--accent:#315ee8;--accent2:#244ac2;--soft:#eef3ff;--danger:#b42318;--good:#067647}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:#101827;color:white;padding:25px 18px 30px}.head{max-width:850px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#b7c5e2;font-weight:700}.head h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.2;margin:9px 0}.head p{color:#cbd5e1;margin:8px 0 0}
-main{max-width:850px;margin:24px auto;padding:0 14px 60px}.progress-wrap{margin-bottom:18px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:7px}.bar{height:7px;background:#dfe6f1;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
-.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,4vw,30px);box-shadow:0 5px 20px #1e293b08}.step{display:none}.step.active{display:block}.step h2{margin:0 0 5px;font-size:1.35rem}.lead{color:var(--muted);margin:0 0 22px}.notice{background:var(--soft);border:1px solid #d8e2ff;border-radius:12px;padding:14px;margin:14px 0}.warn{background:#fff7ed;border-color:#fed7aa}.field{margin:19px 0}.field>label,.question-title{display:block;font-weight:650;margin-bottom:8px}.hint{font-size:.88rem;color:var(--muted);margin-top:4px}
-input[type=text],input[type=number],textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}
-textarea{min-height:85px;resize:vertical}
-.options{display:grid;gap:9px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:11px;cursor:pointer}.option:has(input:checked){border-color:var(--accent);background:var(--soft)}.option input{margin-top:5px;accent-color:var(--accent);flex:0 0 auto}
-.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:10px}.scale label{border:1px solid var(--line);border-radius:10px;padding:9px 3px;text-align:center;font-size:.82rem;cursor:pointer}.scale input{display:block;margin:0 auto 5px;accent-color:var(--accent)}.scale label:has(input:checked){background:var(--soft);border-color:var(--accent);font-weight:700}
-.group-title{font-weight:750;margin:25px 0 5px;padding-bottom:8px;border-bottom:1px solid var(--line)}.gas-item{padding:13px 0 17px;border-bottom:1px solid var(--line)}.gas-item:last-child{border:0}.gas-item p{margin:0;font-weight:550}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}.btn{border:0;border-radius:10px;padding:12px 19px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:white}.primary:hover{background:var(--accent2)}.secondary{background:#edf1f7;color:#263449}.btn:disabled{opacity:.45;cursor:not-allowed}
-.error{color:var(--danger);font-size:.9rem;margin-top:12px;display:none}.success{color:var(--good);font-weight:650}.small{font-size:.88rem;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px}
-a{color:var(--accent);overflow-wrap:anywhere}.hidden{display:none!important}
-@media(max-width:520px){.scale{gap:3px}.scale label{font-size:.72rem;padding:8px 1px}.actions .btn{padding:11px 14px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Penelitian Problematic Gaming Mobile Legends & Kontrol Inhibisi</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; background: #121212; color: #f3f4f6;
+      display: flex; justify-content: center; align-items: flex-start;
+      min-height: 100vh; padding: 20px 14px;
+    }
+    .container {
+      width: 100%; max-width: 760px; background: #1e1e1e;
+      padding: 26px; border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+    h1 { font-size: 1.45rem; margin-top: 0; color: #ffffff; line-height: 1.35; }
+    h2 { font-size: 1.15rem; margin-top: 22px; color: #93c5fd; border-bottom: 1px solid #333; padding-bottom: 6px; }
+    h3 { font-size: 1rem; margin-top: 18px; color: #e5e7eb; }
+    p, li { color: #d1d5db; line-height: 1.6; font-size: 0.95rem; }
+    ul { padding-left: 20px; }
+    .info-box {
+      background: #262626; border-left: 4px solid #3b82f6;
+      padding: 14px 16px; border-radius: 8px; margin: 16px 0;
+    }
+    .question-block {
+      background: #252525; padding: 14px 16px; border-radius: 10px;
+      margin-bottom: 14px; border: 1px solid #333;
+    }
+    .question-title { font-weight: 600; margin-bottom: 10px; display: block; color: #f9fafb; }
+    label.option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 4px; cursor: pointer; font-size: 0.94rem; color: #e5e7eb;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: #3b82f6; cursor: pointer; flex-shrink: 0;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%; padding: 10px 12px; margin-top: 6px; border-radius: 8px;
+      border: 1px solid #444; background: #181818; color: #fff; font-size: 0.95rem;
+    }
+    .inline-input { margin-top: 8px; }
+    .btn-primary {
+      width: 100%; padding: 14px; font-size: 1rem; font-weight: 600;
+      border: none; border-radius: 10px; background: #3b82f6; color: white;
+      cursor: pointer; margin-top: 16px; transition: 0.2s;
+    }
+    .btn-primary:hover { background: #2563eb; }
+    .likert-scale {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .likert-item {
+      background: #1b1b1b; border: 1px solid #3a3a3a; border-radius: 8px;
+      padding: 8px 4px; text-align: center; cursor: pointer; font-size: 0.8rem;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .likert-item:hover { border-color: #3b82f6; }
+    /* STROOP STYLES */
+    .stroop-wrapper { max-width: 520px; margin: 0 auto; text-align: center; }
+    .stimulus-box {
+      height: 180px; display: flex; justify-content: center; align-items: center;
+      font-size: 3.1rem; font-weight: 800; letter-spacing: 2px;
+      margin: 20px 0; background: #141414; border-radius: 12px;
+      user-select: none; border: 1px solid #333;
+    }
+    .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .color-btn {
+      padding: 16px 10px; font-size: 1rem; font-weight: 700;
+      border: 2px solid #333; border-radius: 10px; cursor: pointer;
+      color: #fff; background: #292929; transition: transform 0.08s;
+      touch-action: manipulation;
+    }
+    .color-btn:active { transform: scale(0.96); }
+    .key-hint { display: block; font-size: 0.75rem; font-weight: 400; color: #aaa; margin-top: 4px; }
+    .status-bar { font-size: 0.88rem; color: #9ca3af; margin-bottom: 8px; }
+    /* SUMMARY TABLE */
+    table.result-table {
+      width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.94rem;
+    }
+    table.result-table th, table.result-table td {
+      border: 1px solid #374151; padding: 10px 12px; text-align: left;
+    }
+    table.result-table th { background: #262626; color: #93c5fd; }
+    .hidden { display: none; }
+    .error-msg { color: #f87171; font-size: 0.9rem; margin-top: 8px; }
+  </style>
 </head>
 <body>
-<header><div class="head">
-<div class="eyebrow">Kuesioner penelitian akademik</div>
-<h1>Hubungan Gejala Problematic Gaming Mobile Legends dengan Kontrol Inhibisi pada Dewasa Muda Usia 18–25 Tahun</h1>
-<p>Program Studi Psikologi · Universitas Insan Cita Indonesia</p>
-</div></header>
-<main>
-<div class="progress-wrap"><div class="progress-label"><span id="progressText">Langkah 1 dari 6</span><span id="progressPct">17%</span></div><div class="bar"><span id="progressBar"></span></div></div>
-<form id="survey" novalidate>
-<section class="card step active" data-title="Informasi penelitian">
-<h2>Selamat datang</h2><p class="lead">Mohon baca informasi penelitian berikut sebelum memutuskan untuk berpartisipasi.</p>
-<div class="notice"><strong>Pengantar penelitian</strong><p>Anda diundang untuk berpartisipasi dalam penelitian berjudul “Hubungan Gejala Problematic Gaming Mobile Legends dengan Kontrol Inhibisi pada Dewasa Muda Usia 18–25 Tahun”. Penelitian ini dilaksanakan oleh Kelompok 6 sebagai bagian dari tugas akademik mata kuliah AI Neuropsikologi, Program Studi Psikologi, Universitas Insan Cita Indonesia.</p><p>Tujuannya mengetahui apakah tingkat gejala bermain Mobile Legends yang bermasalah berkaitan dengan kemampuan mengendalikan respons otomatis, yang diukur melalui kuesioner dan tugas Stroop berbasis komputer. Hasil penelitian hanya digunakan untuk kepentingan akademik dan bukan untuk mendiagnosis atau menilai kondisi pribadi Anda.</p></div>
-<strong>Kriteria partisipan</strong><ul><li>Warga Negara Indonesia (WNI).</li><li>Berusia 18–25 tahun.</li><li>Masih aktif bermain Mobile Legends dalam tiga bulan terakhir.</li><li>Memahami instruksi Bahasa Indonesia.</li><li>Memiliki penglihatan warna yang memadai untuk tugas Stroop.</li><li>Bersedia mengikuti prosedur dan memberikan persetujuan sukarela.</li></ul>
-<strong>Prosedur dan perkiraan waktu</strong><p>Anda akan mengisi pertanyaan penyaringan dan demografi, kuesioner GAS-21, serta mengerjakan tugas Stroop. Waktu pelaksanaan mengikuti kondisi teknis dan jadwal yang diinformasikan peneliti.</p>
-<strong>Kerahasiaan dan pengelolaan data</strong><p>Identitas pribadi tidak dicantumkan dalam laporan, publikasi, atau presentasi. Data diberi kode dan digunakan untuk kepentingan akademik/penelitian. Akses dibatasi pada tim peneliti dan pihak berwenang terkait proses akademik atau peninjauan etik. Jangan menuliskan nama lengkap, nomor identitas, alamat rumah lengkap, atau informasi pribadi lain yang tidak diminta.</p>
-<strong>Potensi ketidaknyamanan dan hak partisipan</strong><p>Pertanyaan dapat mengajak Anda merefleksikan kebiasaan bermain. Tugas Stroop membutuhkan perhatian dan kecepatan respons sehingga dapat menimbulkan kelelahan ringan atau frustrasi. Anda dapat melewati pertanyaan yang tidak wajib, meminta jeda, atau menghentikan partisipasi kapan saja tanpa hukuman atau konsekuensi akademik maupun pribadi.</p>
-<div class="notice warn"><strong>Kesukarelaan</strong><p>Keikutsertaan sepenuhnya sukarela. Anda berhak menolak atau mengundurkan diri kapan saja tanpa perlu memberikan alasan dan tanpa sanksi maupun kerugian.</p></div>
-<p><strong>Kontak peneliti</strong><br>Nama/tim: Uun Uripah<br>Telepon: +886966278432<br>Email: <a href="mailto:uunazliyah@gmail.com">uunazliyah@gmail.com</a></p>
-<div class="field"><span class="question-title">Persetujuan partisipasi</span><div class="options">
-<label class="option"><input type="radio" name="consent" value="Setuju" required> Saya SETUJU untuk berpartisipasi dalam penelitian ini.</label>
-<label class="option"><input type="radio" name="consent" value="Tidak setuju" required> Saya TIDAK SETUJU untuk berpartisipasi dalam penelitian ini.</label>
-</div></div><div class="error" id="consentError">Pilih salah satu pernyataan persetujuan untuk melanjutkan.</div>
-</section>
 
-<section class="card step" data-title="Penyaringan partisipan">
-<h2>Penyaringan kriteria partisipan</h2><p class="lead">Jawab sesuai keadaan Anda. Bagian ini menentukan kesesuaian dengan kriteria penelitian.</p>
-<div class="field"><label>1. Apakah Anda Warga Negara Indonesia (WNI)?</label><div class="options"><label class="option"><input type="radio" name="wni" value="Ya" required> Ya</label><label class="option"><input type="radio" name="wni" value="Tidak"> Tidak</label></div></div>
-<div class="field"><label>2. Nama Anda (inisial, misalnya AS)</label><input type="text" name="initials" maxlength="8" placeholder="Contoh: AS"><div class="hint">Jangan tuliskan nama lengkap.</div></div>
-<div class="field"><label>3. Berapa usia Anda saat ini?</label><input type="number" name="age" min="1" max="100" inputmode="numeric" placeholder="Usia dalam tahun" required></div>
-<div class="field"><label>4. Apakah Anda bermain Mobile Legends dalam tiga bulan terakhir?</label><div class="options"><label class="option"><input type="radio" name="active_ml" value="Ya" required> Ya</label><label class="option"><input type="radio" name="active_ml" value="Tidak"> Tidak</label></div></div>
-<div class="field"><label>5. Apakah Anda memahami instruksi dalam Bahasa Indonesia?</label><div class="options"><label class="option"><input type="radio" name="indonesian" value="Ya" required> Ya</label><label class="option"><input type="radio" name="indonesian" value="Tidak"> Tidak</label></div></div>
-<div class="field"><label>6. Apakah Anda memiliki gangguan penglihatan warna yang dapat menyulitkan membedakan warna?</label><div class="options"><label class="option"><input type="radio" name="color_vision" value="Tidak" required> Tidak</label><label class="option"><input type="radio" name="color_vision" value="Ya"> Ya</label><label class="option"><input type="radio" name="color_vision" value="Tidak yakin"> Tidak yakin</label></div></div>
-<div class="error" id="screenError">Lengkapi seluruh pertanyaan penyaringan yang wajib.</div>
-</section>
+<div class="container">
+  <!-- BAGIAN 1: INFORMED CONSENT -->
+  <div id="step-consent">
+    <h1>Penelitian Mengenai Hubungan Gejala Problematic Gaming Mobile Legends dengan Kontrol Inhibisi pada Dewasa Muda Usia 18–25 Tahun</h1>
+    <p>Terima kasih telah meluangkan waktu Anda sebagai responden pada penelitian ini. Kami Mahasiswa Program Studi Psikologi, Universitas Insan Cita Indonesia dalam Mata Kuliah AI Neuropsikologi ingin mengetahui apakah tingkat gejala bermain <em>Mobile Legends</em> yang bermasalah berkaitan dengan kemampuan untuk mengendalikan respons otomatis, yang diukur melalui kuesioner dan tugas Stroop berbasis komputer/smartphone.</p>
+    <p>Hasil penelitian ini hanya digunakan untuk kepentingan akademik dan bukan untuk mendiagnosis atau menilai kondisi pribadi Anda. Sebelum memutuskan, silakan membaca informasi berikut dengan saksama. Keikutsertaan Anda sepenuhnya bersifat sukarela.</p>
 
-<section class="card step" data-title="Data demografi">
-<h2>Data demografi dan kebiasaan bermain</h2><p class="lead">Informasi ini digunakan untuk menggambarkan karakteristik responden.</p>
-<div class="field"><label>7. Jenis kelamin (opsional)</label><div class="options"><label class="option"><input type="radio" name="gender" value="Laki-laki"> Laki-laki</label><label class="option"><input type="radio" name="gender" value="Perempuan"> Perempuan</label><label class="option"><input type="radio" name="gender" value="Memilih untuk tidak menjawab"> Memilih untuk tidak menjawab</label><label class="option"><input type="radio" name="gender" value="Lainnya"> Lainnya</label></div><input type="text" name="gender_other" placeholder="Jika memilih lainnya, tuliskan (opsional)"></div>
-<div class="field"><label>8. Pendidikan terakhir/saat ini</label><div class="options"><label class="option"><input type="radio" name="education" value="SMA/SMK/sederajat" required> SMA/SMK/sederajat</label><label class="option"><input type="radio" name="education" value="Diploma"> Diploma</label><label class="option"><input type="radio" name="education" value="S1"> S1</label><label class="option"><input type="radio" name="education" value="S2"> S2</label><label class="option"><input type="radio" name="education" value="S3"> S3</label><label class="option"><input type="radio" name="education" value="Lainnya"> Lainnya</label></div><input type="text" name="education_other" placeholder="Jika memilih lainnya, tuliskan"></div>
-<div class="field"><label>9. Kegiatan utama saat ini</label><div class="options"><label class="option"><input type="radio" name="activity" value="Pelajar/mahasiswa" required> Pelajar/mahasiswa</label><label class="option"><input type="radio" name="activity" value="Bekerja"> Bekerja</label><label class="option"><input type="radio" name="activity" value="Bekerja sambil kuliah"> Bekerja sambil kuliah</label><label class="option"><input type="radio" name="activity" value="Belum bekerja"> Belum bekerja</label><label class="option"><input type="radio" name="activity" value="Lainnya"> Lainnya</label></div><input type="text" name="activity_other" placeholder="Jika memilih lainnya, tuliskan"></div>
-<div class="field"><label>10. Domisili saat ini (provinsi/kota; tidak perlu alamat lengkap)</label><input type="text" name="domicile" placeholder="Contoh: Batam, Kepulauan Riau"></div>
-<div class="field"><label>11. Sudah berapa lama Anda bermain Mobile Legends?</label><div class="options" id="durationOpts"></div></div>
-<div class="field"><label>12. Dalam satu minggu, biasanya berapa hari Anda bermain Mobile Legends?</label><div class="options" id="daysOpts"></div></div>
-<div class="field"><label>13. Rata-rata berapa lama Anda bermain Mobile Legends dalam satu hari ketika bermain?</label><div class="options" id="hoursOpts"></div></div>
-<div class="field"><label>14. Mode permainan yang paling sering Anda mainkan (boleh pilih lebih dari satu)</label><div class="options" id="modeOpts"></div></div>
-<div class="field"><label>15. Apakah Anda biasanya bermain Mobile Legends bersama teman/tim?</label><div class="options" id="teamOpts"></div></div>
-<div class="field"><label>16. Rank tertinggi yang pernah dicapai (opsional)</label><div class="options" id="rankOpts"></div></div>
-</section>
+    <h2>Kriteria Partisipan</h2>
+    <ul>
+      <li>Warga Negara Indonesia (WNI).</li>
+      <li>Berusia 18–25 tahun.</li>
+      <li>Masih aktif bermain <em>Mobile Legends</em> dalam tiga bulan terakhir.</li>
+      <li>Memahami instruksi dalam Bahasa Indonesia.</li>
+      <li>Memiliki penglihatan warna yang memadai untuk mengerjakan tugas Stroop.</li>
+      <li>Bersedia mengikuti prosedur penelitian dan memberikan persetujuan secara sukarela.</li>
+    </ul>
 
-<section class="card step" data-title="Kondisi sebelum Stroop">
-<h2>Kondisi saat pengambilan data</h2><p class="lead">Diisi sebelum mengerjakan Stroop Task. Informasi ini membantu memahami kondisi responden ketika mengerjakan tugas.</p>
-<div class="field"><label>17. Berapa lama Anda tidur tadi malam?</label><div class="options" id="sleepOpts"></div></div>
-<div class="field"><label>18. Bagaimana kondisi Anda saat ini?</label><div class="options" id="feelingOpts"></div></div>
-<div class="field"><label>19. Apakah Anda mengonsumsi kopi, teh berkafein, minuman energi, atau produk berkafein dalam 4 jam terakhir?</label><div class="options" id="caffeineOpts"></div></div>
-<div class="field"><label>20. Apakah ada kondisi yang dapat mengganggu pengerjaan tugas saat ini (misalnya suara bising, koneksi/perangkat bermasalah, atau interupsi)?</label><div class="options" id="disturbOpts"></div><input class="hidden" type="text" name="disturbance_detail" id="disturbanceDetail" placeholder="Jelaskan kondisi yang mengganggu"></div>
-</section>
+    <h2>Informed Consent</h2>
+    <ul>
+      <li>Identitas pribadi tidak dibutuhkan; responden diidentifikasi menggunakan kode/inisial individu.</li>
+      <li>Tugas Stroop membutuhkan perhatian dan kecepatan respons.</li>
+      <li>Anda dapat melewati pertanyaan sensitif/opsional yang tidak ingin dijawab.</li>
+      <li>Keikutsertaan Anda bersifat sukarela dan tidak ada paksaan.</li>
+    </ul>
 
-<section class="card step" data-title="Kuesioner GAS-21">
-<h2>Kuesioner Game Addiction Scale (GAS-21)</h2><p class="lead">Pertanyaan berikut berkaitan dengan pengalaman Anda bermain Mobile Legends: Bang Bang selama tiga bulan terakhir. Pilih seberapa sering hal itu Anda alami. Tidak ada jawaban benar atau salah. Skor ini untuk keperluan penelitian dan bukan diagnosis.</p>
-<div class="notice"><strong>Pilihan jawaban</strong><br>1 = Tidak Pernah (TP) · 2 = Jarang (J) · 3 = Kadang-kadang (KK) · 4 = Sering (S) · 5 = Selalu (SL)</div>
-<div id="gasQuestions"></div>
-<div class="error" id="gasError">Jawab seluruh 21 pernyataan sebelum melanjutkan.</div>
-</section>
+    <div class="info-box">
+      <strong>Informasi Kontak Peneliti:</strong><br/>
+      Nama/Tim Peneliti: Uun Uripah<br/>
+      Kontak: HP +886966278432 | Email: uunazliyah@gmail.com
+    </div>
 
-<section class="card step" data-title="Tes Stroop dan selesai">
-<h2>Tugas Stroop</h2><p class="lead">Setelah menyelesaikan kuesioner GAS-21, silakan lanjutkan tugas Stroop melalui tautan berikut.</p>
-<div class="notice"><strong>Petunjuk pengerjaan</strong><ul><li>Jawab WARNA TINTA tulisan, bukan membaca kata yang tertulis.</li><li>Contoh: kata “MERAH” dengan tinta biru, jawaban yang benar adalah BIRU.</li><li>Jawab secepat dan setepat mungkin menggunakan tombol keyboard sesuai huruf pertama warna: M = Merah, H = Hijau, B = Biru, K = Kuning.</li><li>Akan ada kesempatan berlatih sebelum tugas utama.</li><li>Tugas terdiri atas 48 percobaan. Setiap kata tampil maksimal 2.000 milidetik dengan jeda 500 milidetik antarkata.</li><li>Gunakan komputer/laptop dengan keyboard berfungsi baik dan berada di ruangan tenang.</li><li>Anda boleh meminta jeda atau menghentikan tugas kapan saja.</li></ul></div>
-<p><a href="https://muse.ai/s/tes-stroop-golden-klasik-xtb6sxm8xz6xgfn/vmi7Dbu2Y3iac_dfA3BCAeQ5m5HivskRVwkBObixiXE" target="_blank" rel="noopener">Buka Tes Stroop (muse.ai)</a></p>
-<div class="field"><label class="option"><input type="checkbox" id="stroopDone"> Saya telah membaca petunjuk dan memahami bahwa tugas Stroop dilakukan melalui tautan di atas.</label></div>
-<div class="notice"><strong>Terima kasih atas partisipasi Anda.</strong><p>Tekan tombol “Kirim jawaban” untuk mengirim jawaban kuesioner. Jika pengiriman berhasil diterima oleh layanan, halaman akan menampilkan konfirmasi.</p></div>
-<div id="submitStatus" class="small" aria-live="polite"></div>
-</section>
-<div class="actions"><button type="button" class="btn secondary" id="backBtn" disabled>Kembali</button><button type="button" class="btn primary" id="nextBtn">Lanjutkan</button></div>
-<div class="error" id="generalError"></div>
-</form>
-<footer>Dokumen penelitian · Kelompok 6 · Universitas Insan Cita Indonesia</footer>
-</main>
+    <div class="question-block">
+      <span class="question-title">Persetujuan Partisipasi</span>
+      <p style="margin-top:0;">Dengan memilih pernyataan persetujuan di bawah ini, saya menyatakan bahwa saya telah membaca dan memahami informasi penelitian, memiliki kesempatan untuk bertanya, memenuhi kriteria partisipan, serta bersedia berpartisipasi secara sukarela.</p>
+      <label class="option"><input type="radio" name="consent" value="SETUJU" /> Saya SETUJU untuk berpartisipasi dalam penelitian ini.</label>
+      <label class="option"><input type="radio" name="consent" value="TIDAK SETUJU" /> Saya TIDAK SETUJU untuk berpartisipasi dalam penelitian ini.</label>
+    </div>
+
+    <button class="btn-primary" onclick="submitConsent()">Lanjutkan</button>
+  </div>
+
+  <!-- BAGIAN 2: DEMOGRAFI & SCREENING -->
+  <div id="step-demographics" class="hidden">
+    <h1>Bagian 2. Data Demografi dan Informasi Awal Responden</h1>
+    <p>Isilah pertanyaan berikut sesuai keadaan Anda. Jangan mencantumkan nama lengkap atau nomor identitas pribadi.</p>
+
+    <h2>A. Penyaringan Kriteria Partisipan</h2>
+
+    <div class="question-block">
+      <span class="question-title">1. Apakah Anda Warga Negara Indonesia (WNI)? *</span>
+      <label class="option"><input type="radio" name="wni" value="Ya" /> Ya</label>
+      <label class="option"><input type="radio" name="wni" value="Tidak" /> Tidak</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">2a. Inisial Anda (misal: AS) *</span>
+      <input type="text" id="initials" placeholder="Masukkan inisial Anda" />
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">2b. Berapa usia Anda saat ini (dalam tahun)? *</span>
+      <input type="number" id="age" min="10" max="99" placeholder="Contoh: 21" />
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">3. Apakah Anda bermain Mobile Legends dalam tiga bulan terakhir? *</span>
+      <label class="option"><input type="radio" name="activeML" value="Ya" /> Ya</label>
+      <label class="option"><input type="radio" name="activeML" value="Tidak" /> Tidak</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">4. Apakah Anda memahami instruksi dalam Bahasa Indonesia? *</span>
+      <label class="option"><input type="radio" name="understandID" value="Ya" /> Ya</label>
+      <label class="option"><input type="radio" name="understandID" value="Tidak" /> Tidak</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">5. Apakah Anda memiliki gangguan penglihatan warna yang dapat menyulitkan membedakan warna? *</span>
+      <label class="option"><input type="radio" name="colorBlind" value="Tidak" /> Tidak</label>
+      <label class="option"><input type="radio" name="colorBlind" value="Ya" /> Ya</label>
+      <label class="option"><input type="radio" name="colorBlind" value="Tidak yakin" /> Tidak yakin</label>
+    </div>
+
+    <h2>B. Data Demografi</h2>
+
+    <div class="question-block">
+      <span class="question-title">6. Jenis kelamin (opsional):</span>
+      <label class="option"><input type="radio" name="gender" value="Laki-laki" /> Laki-laki</label>
+      <label class="option"><input type="radio" name="gender" value="Perempuan" /> Perempuan</label>
+      <label class="option"><input type="radio" name="gender" value="Memilih untuk tidak menjawab" /> Memilih untuk tidak menjawab</label>
+      <label class="option"><input type="radio" name="gender" value="Lainnya" /> Lainnya:</label>
+      <input type="text" id="gender-other" class="inline-input" placeholder="Tuliskan jika memilih Lainnya" />
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">7. Pendidikan terakhir/saat ini:</span>
+      <label class="option"><input type="radio" name="education" value="SMA/SMK/sederajat" /> SMA/SMK/sederajat</label>
+      <label class="option"><input type="radio" name="education" value="Diploma" /> Diploma</label>
+      <label class="option"><input type="radio" name="education" value="S1" /> S1</label>
+      <label class="option"><input type="radio" name="education" value="S2" /> S2</label>
+      <label class="option"><input type="radio" name="education" value="S3" /> S3</label>
+      <label class="option"><input type="radio" name="education" value="Lainnya" /> Lainnya:</label>
+      <input type="text" id="education-other" class="inline-input" placeholder="Tuliskan jika memilih Lainnya" />
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">8. Kegiatan utama saat ini:</span>
+      <label class="option"><input type="radio" name="activity" value="Pelajar/mahasiswa" /> Pelajar/mahasiswa</label>
+      <label class="option"><input type="radio" name="activity" value="Bekerja" /> Bekerja</label>
+      <label class="option"><input type="radio" name="activity" value="Bekerja sambil kuliah" /> Bekerja sambil kuliah</label>
+      <label class="option"><input type="radio" name="activity" value="Belum bekerja" /> Belum bekerja</label>
+      <label class="option"><input type="radio" name="activity" value="Lainnya" /> Lainnya:</label>
+      <input type="text" id="activity-other" class="inline-input" placeholder="Tuliskan jika memilih Lainnya" />
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">9. Domisili saat ini (provinsi/kota; tidak perlu alamat lengkap):</span>
+      <input type="text" id="domicile" placeholder="Contoh: Jakarta Selatan / Jawa Barat" />
+    </div>
+
+    <h2>C. Informasi Kebiasaan Bermain Mobile Legends</h2>
+
+    <div class="question-block">
+      <span class="question-title">10. Sudah berapa lama Anda bermain Mobile Legends?</span>
+      <label class="option"><input type="radio" name="mlDuration" value="Kurang dari 6 bulan" /> Kurang dari 6 bulan</label>
+      <label class="option"><input type="radio" name="mlDuration" value="6 bulan–1 tahun" /> 6 bulan–1 tahun</label>
+      <label class="option"><input type="radio" name="mlDuration" value="Lebih dari 1–2 tahun" /> Lebih dari 1–2 tahun</label>
+      <label class="option"><input type="radio" name="mlDuration" value="Lebih dari 2–3 tahun" /> Lebih dari 2–3 tahun</label>
+      <label class="option"><input type="radio" name="mlDuration" value="Lebih dari 3 tahun" /> Lebih dari 3 tahun</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">11. Dalam satu minggu, biasanya berapa hari Anda bermain Mobile Legends?</span>
+      <label class="option"><input type="radio" name="mlDaysPerWeek" value="1–2 hari" /> 1–2 hari</label>
+      <label class="option"><input type="radio" name="mlDaysPerWeek" value="3–4 hari" /> 3–4 hari</label>
+      <label class="option"><input type="radio" name="mlDaysPerWeek" value="5–6 hari" /> 5–6 hari</label>
+      <label class="option"><input type="radio" name="mlDaysPerWeek" value="Setiap hari" /> Setiap hari</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">12. Rata-rata berapa lama Anda bermain Mobile Legends dalam satu hari ketika bermain?</span>
+      <label class="option"><input type="radio" name="mlHoursPerDay" value="Kurang dari 1 jam" /> Kurang dari 1 jam</label>
+      <label class="option"><input type="radio" name="mlHoursPerDay" value="1–2 jam" /> 1–2 jam</label>
+      <label class="option"><input type="radio" name="mlHoursPerDay" value="Lebih dari 2–3 jam" /> Lebih dari 2–3 jam</label>
+      <label class="option"><input type="radio" name="mlHoursPerDay" value="Lebih dari 3–4 jam" /> Lebih dari 3–4 jam</label>
+      <label class="option"><input type="radio" name="mlHoursPerDay" value="Lebih dari 4 jam" /> Lebih dari 4 jam</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">13. Mode permainan yang paling sering Anda mainkan (boleh pilih lebih dari satu):</span>
+      <label class="option"><input type="checkbox" name="mlModes" value="Klasik" /> Klasik</label>
+      <label class="option"><input type="checkbox" name="mlModes" value="Peringkat" /> Peringkat</label>
+      <label class="option"><input type="checkbox" name="mlModes" value="Brawl" /> Brawl</label>
+      <label class="option"><input type="checkbox" name="mlModes" value="Arcade/Mode lain" /> Arcade/Mode lain</label>
+      <label class="option"><input type="checkbox" name="mlModes" value="Lainnya" /> Lainnya:</label>
+      <input type="text" id="modes-other" class="inline-input" placeholder="Tuliskan mode lainnya jika ada" />
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">14. Apakah Anda biasanya bermain Mobile Legends bersama teman/tim?</span>
+      <label class="option"><input type="radio" name="mlSocial" value="Ya, lebih sering bersama teman/tim" /> Ya, lebih sering bersama teman/tim</label>
+      <label class="option"><input type="radio" name="mlSocial" value="Tidak, lebih sering solo" /> Tidak, lebih sering solo</label>
+      <label class="option"><input type="radio" name="mlSocial" value="Keduanya sama" /> Keduanya sama</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">15. Rank tertinggi yang pernah dicapai (opsional):</span>
+      <label class="option"><input type="radio" name="mlRank" value="Warrior/Elite" /> Warrior/Elite</label>
+      <label class="option"><input type="radio" name="mlRank" value="Master/Grandmaster" /> Master/Grandmaster</label>
+      <label class="option"><input type="radio" name="mlRank" value="Epik" /> Epik</label>
+      <label class="option"><input type="radio" name="mlRank" value="Legenda" /> Legenda</label>
+      <label class="option"><input type="radio" name="mlRank" value="Mythic" /> Mythic</label>
+      <label class="option"><input type="radio" name="mlRank" value="Mythical Honor/Glory/Immortal" /> Mythical Honor/Glory/Immortal</label>
+      <label class="option"><input type="radio" name="mlRank" value="Tidak ingat/tidak ingin menjawab" /> Tidak ingat/tidak ingin menjawab</label>
+    </div>
+
+    <h2>D. Kondisi Saat Pengambilan Data</h2>
+
+    <div class="question-block">
+      <span class="question-title">16. Berapa lama Anda tidur tadi malam?</span>
+      <label class="option"><input type="radio" name="sleepHours" value="Kurang dari 4 jam" /> Kurang dari 4 jam</label>
+      <label class="option"><input type="radio" name="sleepHours" value="4–5 jam" /> 4–5 jam</label>
+      <label class="option"><input type="radio" name="sleepHours" value="6–7 jam" /> 6–7 jam</label>
+      <label class="option"><input type="radio" name="sleepHours" value="8 jam atau lebih" /> 8 jam atau lebih</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">17. Bagaimana kondisi Anda saat ini?</span>
+      <label class="option"><input type="radio" name="currentState" value="Sangat segar" /> Sangat segar</label>
+      <label class="option"><input type="radio" name="currentState" value="Cukup segar" /> Cukup segar</label>
+      <label class="option"><input type="radio" name="currentState" value="Biasa saja" /> Biasa saja</label>
+      <label class="option"><input type="radio" name="currentState" value="Lelah" /> Lelah</label>
+      <label class="option"><input type="radio" name="currentState" value="Sangat lelah" /> Sangat lelah</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">18. Apakah Anda mengonsumsi kopi, teh berkafein, minuman energi, atau produk berkafein dalam 4 jam terakhir?</span>
+      <label class="option"><input type="radio" name="caffeine" value="Ya" /> Ya</label>
+      <label class="option"><input type="radio" name="caffeine" value="Tidak" /> Tidak</label>
+    </div>
+
+    <div class="question-block">
+      <span class="question-title">19. Apakah ada kondisi yang dapat mengganggu pengerjaan tugas saat ini (misalnya suara bising, koneksi/perangkat bermasalah, atau interupsi)?</span>
+      <label class="option"><input type="radio" name="distraction" value="Tidak" /> Tidak</label>
+      <label class="option"><input type="radio" name="distraction" value="Ya" /> Ya, jelaskan:</label>
+      <input type="text" id="distraction-detail" class="inline-input" placeholder="Jelaskan gangguan jika memilih Ya" />
+    </div>
+
+    <div id="demo-error" class="error-msg"></div>
+    <button class="btn-primary" onclick="submitDemographics()">Lanjut ke Kuesioner GAS-21</button>
+  </div>
+
+  <!-- BAGIAN 3: KUESIONER GAS-21 -->
+  <div id="step-gas" class="hidden">
+    <h1>Bagian 3. Kuesioner Game Addiction Scale (GAS-21)</h1>
+    <p>Pertanyaan berikut berkaitan dengan pengalaman Anda bermain game <strong>Mobile Legends: Bang Bang</strong> selama tiga bulan terakhir. Tidak ada jawaban benar atau salah.</p>
+    <div class="info-box">
+      <strong>Keterangan Pilihan Jawaban:</strong><br/>
+      1 = Tidak Pernah (TP) &nbsp;|&nbsp; 2 = Jarang (J) &nbsp;|&nbsp; 3 = Kadang-kadang (KK) &nbsp;|&nbsp; 4 = Sering (S) &nbsp;|&nbsp; 5 = Selalu (SL)
+    </div>
+
+    <div id="gas-questions-container"></div>
+
+    <div id="gas-error" class="error-msg"></div>
+    <button class="btn-primary" onclick="submitGAS()">Lanjut ke Bagian 4 (Tugas Stroop)</button>
+  </div>
+
+  <!-- BAGIAN 4A: INSTRUKSI STROOP -->
+  <div id="step-stroop-intro" class="hidden stroop-wrapper">
+    <h1>Bagian 4. Permainan / Tugas Stroop</h1>
+    <p>Setelah mengisi kuesioner GAS-21, Anda akan mengerjakan tugas Stroop berbasis komputer maupun smartphone.</p>
+    <div class="info-box" style="text-align:left;">
+      <strong>Cara Bermain:</strong>
+      <ul style="margin:6px 0;">
+        <li>Pilih <strong>WARNA TINTA</strong> dari kata yang muncul, bukan arti katanya.</li>
+        <li>Setiap kata tampil maksimal <strong>2.000 milidetik (2 detik)</strong> dengan jeda <strong>500 milidetik</strong> antarkata.</li>
+        <li>Anda akan menjalani <strong>5 percobaan latihan</strong> terlebih dahulu, dilanjutkan dengan <strong>40 percobaan utama</strong>.</li>
+        <li>Di HP/tablet: ketuk tombol warna di layar. Di laptop/PC: klik tombol atau tekan tombol keyboard <strong>D, F, J, K</strong>.</li>
+      </ul>
+    </div>
+    <button class="btn-primary" onclick="startStroopPractice()">Mulai 5 Percobaan Latihan</button>
+  </div>
+
+  <!-- BAGIAN 4B: TRANSISI KE 40 TRIAL UTAMA -->
+  <div id="step-stroop-transition" class="hidden stroop-wrapper">
+    <h1>Sesi Latihan Selesai</h1>
+    <p>Sekarang Anda akan masuk ke <strong>40 percobaan utama</strong> yang hasilnya akan direkam. Jawab secepat dan seakurat mungkin.</p>
+    <button class="btn-primary" onclick="startStroopMain()">Mulai 40 Percobaan Utama</button>
+  </div>
+
+  <!-- BAGIAN 4C: AREA STROOP TASK -->
+  <div id="step-stroop-task" class="hidden stroop-wrapper">
+    <div class="status-bar" id="trial-counter">Latihan: 1 / 5</div>
+    <div class="stimulus-box" id="stimulus">+</div>
+    <div class="controls">
+      <button class="color-btn" style="border-color:#ef4444" onclick="handleResponse('MERAH')">
+        MERAH <span class="key-hint">[Tombol D]</span>
+      </button>
+      <button class="color-btn" style="border-color:#3b82f6" onclick="handleResponse('BIRU')">
+        BIRU <span class="key-hint">[Tombol F]</span>
+      </button>
+      <button class="color-btn" style="border-color:#22c55e" onclick="handleResponse('HIJAU')">
+        HIJAU <span class="key-hint">[Tombol J]</span>
+      </button>
+      <button class="color-btn" style="border-color:#eab308" onclick="handleResponse('KUNING')">
+        KUNING <span class="key-hint">[Tombol K]</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BAGIAN 5: HASIL SEDERHANA & PENUTUP -->
+  <div id="step-end" class="hidden">
+    <h1>Terima Kasih Telah Berpartisipasi!</h1>
+    <p id="save-status">Menyimpan seluruh data ke Google Sheets...</p>
+    <div id="summary-container" class="hidden">
+      <h2>Ringkasan Hasil Tugas Stroop Anda</h2>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Indikator</th>
+            <th>Hasil Anda</th>
+          </tr>
+        </thead>
+        <tbody id="summary-tbody"></tbody>
+      </table>
+      <p style="font-size:0.88rem; color:#9ca3af;">Catatan: Hasil ini merupakan ringkasan performa kecepatan dan ketepatan respons pada tugas kognitif dan bukan merupakan diagnosis klinis.</p>
+    </div>
+  </div>
+
+  <!-- LAYAR PENOLAKAN / TIDAK MEMENUHI KRITERIA -->
+  <div id="step-ineligible" class="hidden">
+    <h1>Terima Kasih Atas Kesediaan Anda</h1>
+    <p id="ineligible-reason">Berdasarkan jawaban Anda, Anda belum memenuhi kriteria partisipan atau memilih untuk tidak melanjutkan penelitian ini. Tidak ada data yang direkam. Terima kasih atas waktu Anda.</p>
+  </div>
+</div>
+
 <script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbx8VdGHkYP6yCj7ZbFw-bmqTGsotlX7U3hMwkpGBbEIuPpxy9FP_KBStUygD5AadGacTg/exec";
-const steps=[...document.querySelectorAll(".step")];let current=0;
-const gas=[
-["Salience", "Apakah Anda terus memikirkan game online setiap harinya?","Apakah Anda menghabiskan waktu kosong hanya untuk bermain game online?","Apakah Anda merasa ketagihan bermain game online?"],
-["Tolerance","Apakah Anda bermain game online melebihi waktu yang sudah diberikan?","Apakah waktu Anda untuk bermain game online semakin hari semakin lama?","Apakah Anda kesulitan berhenti bermain game online?"],
-["Mood Modification","Apakah Anda bermain game online untuk melupakan masalah yang sedang Anda hadapi?","Apakah Anda bermain game online untuk menghilangkan stres?","Apakah setelah bermain game online, Anda merasa lebih baik dari sebelumnya?"],
-["Relapse","Apakah Anda kesulitan mengurangi waktu untuk bermain game online?","Apakah Anda pernah berhenti bermain game online namun selalu muncul rasa ingin bermain kembali?","Apakah Anda gagal mengurangi waktu bermain game online?"],
-["Withdrawal","Apakah Anda merasa aneh saat tidak bermain game online?","Apakah Anda merasa kesal/marah ketika tidak bisa bermain game online?","Apakah Anda merasa stres/tertekan ketika tidak bisa bermain game online?"],
-["Conflict","Apakah Anda pernah bertengkar dengan keluarga dan teman saat Anda bermain game online?","Apakah Anda mengabaikan/melupakan keluarga dan teman saat bermain game online?","Apakah Anda sadar tentang banyaknya waktu yang dihabiskan untuk bermain game online?"],
-["Problems","Apakah Anda menjadi kurang tidur karena terlalu banyak bermain game online?","Apakah Anda melupakan kegiatan penting lainnya (sekolah, ibadah, belajar, makan) hanya untuk bermain game online?","Apakah saat bermain game online terlalu lama, Anda merasakan hal yang buruk?"]
-];
-const scaleNames=["1|Tidak Pernah (TP)","2|Jarang (J)","3|Kadang-kadang (KK)","4|Sering (S)","5|Selalu (SL)"];
-function makeOptions(id,name,values,required=true,multi=false){document.getElementById(id).innerHTML=values.map((v,i)=>`<label class="option"><input type="${multi?'checkbox':'radio'}" name="${name}" value="${v.replaceAll('"','&quot;')}" ${required&&!multi&&i===0?'required':''}> ${v}</label>`).join("");}
-makeOptions("durationOpts","play_duration",["Kurang dari 6 bulan","6 bulan–1 tahun","Lebih dari 1–2 tahun","Lebih dari 2–3 tahun","Lebih dari 3 tahun"]);
-makeOptions("daysOpts","play_days",["1–2 hari","3–4 hari","5–6 hari","Setiap hari"]);
-makeOptions("hoursOpts","play_hours",["Kurang dari 1 jam","1–2 jam","Lebih dari 2–3 jam","Lebih dari 3–4 jam","Lebih dari 4 jam"]);
-makeOptions("modeOpts","game_modes",["Klasik","Peringkat","Brawl","Arcade/Mode lain","Lainnya"],false,true);
-makeOptions("teamOpts","team_play",["Ya, lebih sering bersama teman/tim","Tidak, lebih sering solo","Keduanya sama"]);
-makeOptions("rankOpts","highest_rank",["Warrior/Elite","Master/Grandmaster","Epik","Legenda","Mythic","Mythical Honor/Glory/Immortal","Tidak ingat/tidak ingin menjawab"],false);
-makeOptions("sleepOpts","sleep",["Kurang dari 4 jam","4–5 jam","6–7 jam","8 jam atau lebih"]);
-makeOptions("feelingOpts","feeling",["Sangat segar","Cukup segar","Biasa saja","Lelah","Sangat lelah"]);
-makeOptions("caffeineOpts","caffeine",["Ya","Tidak"]);
-makeOptions("disturbOpts","disturbance",["Tidak","Ya"]);
-document.getElementById("gasQuestions").innerHTML=gas.map((group,g)=>`<div class="group-title">${String.fromCharCode(65+g)}. ${group[0]}</div>`+group.slice(1).map((q,j)=>{let n=g*3+j+1;return `<div class="gas-item"><p>${n}. ${q}</p><div class="scale">${scaleNames.map(s=>{let [v,t]=s.split("|");return `<label><input type="radio" name="gas_${n}" value="${v}" required>${t}</label>`}).join("")}</div></div>`}).join("")).join("");
-const form=document.getElementById("survey"),back=document.getElementById("backBtn"),next=document.getElementById("nextBtn");
-function showStep(n){current=n;steps.forEach((s,i)=>s.classList.toggle("active",i===n));back.disabled=n===0;next.textContent=n===steps.length-1?"Kirim jawaban":"Lanjutkan";document.getElementById("progressText").textContent=`Langkah ${n+1} dari ${steps.length}`;let pct=Math.round((n+1)/steps.length*100);document.getElementById("progressPct").textContent=pct+"%";document.getElementById("progressBar").style.width=pct+"%";document.getElementById("generalError").style.display="none";window.scrollTo({top:0,behavior:"smooth"});}
-function val(name){return form.querySelector(`[name="${name}"]:checked`)?.value||""}
-function err(id,msg){let e=document.getElementById(id);e.textContent=msg;e.style.display="block"}
-function validate(){
- if(current===0){if(!val("consent")){err("consentError","Pilih salah satu pernyataan persetujuan.");return false}if(val("consent")==="Tidak setuju"){showStep(0);steps[0].innerHTML=`<h2>Terima kasih</h2><p>Anda memilih untuk tidak berpartisipasi. Tidak ada jawaban lain yang perlu dikirim.</p>`;back.classList.add("hidden");next.classList.add("hidden");document.querySelector(".progress-wrap").classList.add("hidden");return "stop"}}
- if(current===1){let required=["wni","age","active_ml","indonesian","color_vision"];for(let n of required){let el=form.elements[n];if(n==="age"?!el.value:!val(n)){err("screenError","Lengkapi seluruh pertanyaan penyaringan yang wajib.");return false}}
- const eligible=val("wni")==="Ya"&&Number(form.elements.age.value)>=18&&Number(form.elements.age.value)<=25&&val("active_ml")==="Ya"&&val("indonesian")==="Ya"&&val("color_vision")==="Tidak";
- if(!eligible){showStep(1);steps[1].innerHTML=`<h2>Terima kasih atas waktu Anda</h2><p>Berdasarkan jawaban penyaringan, Anda tidak memenuhi satu atau lebih kriteria partisipan penelitian ini. Karena itu, kuesioner tidak dilanjutkan. Keputusan ini bukan penilaian terhadap diri Anda.</p>`;back.classList.add("hidden");next.classList.add("hidden");document.querySelector(".progress-wrap").classList.add("hidden");return "stop"}}
- if(current===2){let req=["education","activity","play_duration","play_days","play_hours","team_play"];if(req.some(n=>!val(n))){err("generalError","Lengkapi pertanyaan wajib pada bagian ini.");return false}}
- if(current===3){let req=["sleep","feeling","caffeine","disturbance"];if(req.some(n=>!val(n))){err("generalError","Lengkapi pertanyaan wajib pada bagian ini.");return false}}
- if(current===4){for(let i=1;i<=21;i++)if(!val("gas_"+i)){err("gasError","Jawab seluruh 21 pernyataan sebelum melanjutkan.");return false}}
- if(current===5&&!document.getElementById("stroopDone").checked){err("generalError","Centang konfirmasi bahwa Anda telah membaca petunjuk Stroop.");return false}
- return true;
-}
-back.addEventListener("click",()=>showStep(Math.max(0,current-1)));
-next.addEventListener("click",async()=>{
- const ok=validate();if(ok==="stop"||!ok)return;
- if(current<steps.length-1){showStep(current+1);return}
- if(!GAS_URL.startsWith("https://script.google.com/")){err("generalError","URL Google Apps Script belum dipasang. Ikuti langkah konfigurasi pada README.");return}
- next.disabled=true;next.textContent="Mengirim...";
- const data={submittedAt:new Date().toISOString(),consent:val("consent"),wni:val("wni"),initials:form.elements.initials.value.trim(),age:form.elements.age.value,active_ml:val("active_ml"),indonesian:val("indonesian"),color_vision:val("color_vision"),gender:val("gender"),gender_other:form.elements.gender_other.value.trim(),education:val("education"),education_other:form.elements.education_other.value.trim(),activity:val("activity"),activity_other:form.elements.activity_other.value.trim(),domicile:form.elements.domicile.value.trim(),play_duration:val("play_duration"),play_days:val("play_days"),play_hours:val("play_hours"),game_modes:[...form.querySelectorAll('[name="game_modes"]:checked')].map(x=>x.value).join(", "),team_play:val("team_play"),highest_rank:val("highest_rank"),sleep:val("sleep"),feeling:val("feeling"),caffeine:val("caffeine"),disturbance:val("disturbance"),disturbance_detail:form.elements.disturbance_detail.value.trim(),stroop_instruction_confirmed:true};
- for(let i=1;i<=21;i++)data["GAS_"+i]=val("gas_"+i);
- try{await fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
- steps[current].innerHTML=`<h2>Terima kasih atas partisipasi Anda!</h2><p>Pengiriman jawaban telah diteruskan. Silakan hubungi tim peneliti jika ada kendala.</p><p class="small">Catatan: mode pengiriman browser tidak dapat membaca balasan server. Tim peneliti perlu memeriksa Google Sheets untuk memastikan data masuk.</p>`;document.querySelector(".actions").classList.add("hidden");document.querySelector(".progress-wrap").classList.add("hidden");
- }catch(e){err("generalError","Pengiriman gagal karena koneksi. Periksa internet lalu coba lagi.");next.disabled=false;next.textContent="Kirim jawaban"}
-});
-document.querySelector('[name="disturbance"]').addEventListener("change",()=>document.getElementById("disturbanceDetail").classList.toggle("hidden",val("disturbance")!=="Ya"));
-showStep(0);
+  // GANTI DENGAN WEB APP URL GOOGLE APPS SCRIPT ANDA
+  const SCRIPT_URL = "https://script.google.com/macros/library/d/1K1vDzaofnPNlqYMLFpvaJWTrzNXgjdy2JsHj4ug8rB4JyLr7iKza7ej9/2";
+
+  const GAS_SECTIONS = [
+    {
+      title: "A. Salience",
+      items: [
+        "1. Apakah Anda terus memikirkan game online setiap harinya?",
+        "2. Apakah Anda menghabiskan waktu kosong hanya untuk bermain game online?",
+        "3. Apakah Anda merasa ketagihan bermain game online?"
+      ]
+    },
+    {
+      title: "B. Tolerance",
+      items: [
+        "4. Apakah Anda bermain game online melebihi waktu yang sudah diberikan?",
+        "5. Apakah waktu Anda untuk bermain game online semakin hari semakin lama?",
+        "6. Apakah Anda kesulitan berhenti bermain game online?"
+      ]
+    },
+    {
+      title: "C. Mood Modification",
+      items: [
+        "7. Apakah Anda bermain game online untuk melupakan masalah yang sedang Anda hadapi?",
+        "8. Apakah Anda bermain game online untuk menghilangkan stres?",
+        "9. Apakah setelah bermain game online, Anda merasa lebih baik dari sebelumnya?"
+      ]
+    },
+    {
+      title: "D. Relapse",
+      items: [
+        "10. Apakah Anda kesulitan mengurangi waktu untuk bermain game online?",
+        "11. Apakah Anda pernah berhenti bermain game online namun selalu muncul rasa ingin bermain kembali?",
+        "12. Apakah Anda gagal mengurangi waktu bermain game online?"
+      ]
+    },
+    {
+      title: "E. Withdrawal",
+      items: [
+        "13. Apakah Anda merasa aneh saat tidak bermain game online?",
+        "14. Apakah Anda merasa kesal/marah ketika tidak bisa bermain game online?",
+        "15. Apakah Anda merasa stres/tertekan ketika tidak bisa bermain game online?"
+      ]
+    },
+    {
+      title: "F. Conflict",
+      items: [
+        "16. Apakah Anda pernah bertengkar dengan keluarga dan teman saat Anda bermain game online?",
+        "17. Apakah Anda mengabaikan/melupakan keluarga dan teman saat bermain game online?",
+        "18. Apakah Anda sadar tentang banyaknya waktu yang dihabiskan untuk bermain game online?"
+      ]
+    },
+    {
+      title: "G. Problems",
+      items: [
+        "19. Apakah Anda menjadi kurang tidur karena terlalu banyak bermain game online?",
+        "20. Apakah Anda melupakan kegiatan penting lainnya (sekolah, ibadah, belajar, makan) hanya untuk bermain game online?",
+        "21. Apakah saat bermain game online terlalu lama, Anda merasakan hal yang buruk?"
+      ]
+    }
+  ];
+
+  // Render 21 item kuesioner GAS-21 saat halaman dimuat
+  (function renderGAS() {
+    const container = document.getElementById("gas-questions-container");
+    let qIndex = 0;
+    const scaleLabels = ["1 (TP)", "2 (J)", "3 (KK)", "4 (S)", "5 (SL)"];
+
+    GAS_SECTIONS.forEach(sec => {
+      const h2 = document.createElement("h2");
+      h2.textContent = sec.title;
+      container.appendChild(h2);
+
+      sec.items.forEach(text => {
+        const currentQ = qIndex;
+        const block = document.createElement("div");
+        block.className = "question-block";
+
+        const title = document.createElement("span");
+        title.className = "question-title";
+        title.textContent = text;
+        block.appendChild(title);
+
+        const scaleDiv = document.createElement("div");
+        scaleDiv.className = "likert-scale";
+
+        for (let val = 1; val <= 5; val++) {
+          const lbl = document.createElement("label");
+          lbl.className = "likert-item";
+          lbl.innerHTML = `<input type="radio" name="gas_${currentQ}" value="${val}" /><span>${scaleLabels[val - 1]}</span>`;
+          scaleDiv.appendChild(lbl);
+        }
+
+        block.appendChild(scaleDiv);
+        container.appendChild(block);
+        qIndex++;
+      });
+    });
+  })();
+
+  let surveyPayload = {
+    consent: "",
+    demographics: {},
+    gas21: []
+  };
+
+  function showStep(stepId) {
+    [
+      "step-consent",
+      "step-demographics",
+      "step-gas",
+      "step-stroop-intro",
+      "step-stroop-transition",
+      "step-stroop-task",
+      "step-end",
+      "step-ineligible"
+    ].forEach(id => document.getElementById(id).classList.add("hidden"));
+    document.getElementById(stepId).classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getRadioValue(name) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    return checked ? checked.value : "";
+  }
+
+  function submitConsent() {
+    const consent = getRadioValue("consent");
+    if (!consent) {
+      alert("Silakan pilih pernyataan persetujuan partisipasi terlebih dahulu.");
+      return;
+    }
+    if (consent === "TIDAK SETUJU") {
+      document.getElementById("ineligible-reason").textContent =
+        "Anda memilih untuk tidak berpartisipasi dalam penelitian ini. Terima kasih atas waktu dan perhatian Anda.";
+      showStep("step-ineligible");
+      return;
+    }
+    surveyPayload.consent = consent;
+    showStep("step-demographics");
+  }
+
+  function submitDemographics() {
+    const errEl = document.getElementById("demo-error");
+    errEl.textContent = "";
+
+    const wni = getRadioValue("wni");
+    const initials = document.getElementById("initials").value.trim();
+    const ageVal = document.getElementById("age").value.trim();
+    const ageNum = Number(ageVal);
+    const activeML = getRadioValue("activeML");
+    const understandID = getRadioValue("understandID");
+    const colorBlind = getRadioValue("colorBlind");
+
+    if (!wni || !initials || !ageVal || !activeML || !understandID || !colorBlind) {
+      errEl.textContent = "Harap lengkapi seluruh pertanyaan pada Bagian A (Penyaringan Kriteria Partisipan).";
+      return;
+    }
+
+    // Validasi kriteria partisipan sesuai dokumen penelitian
+    if (
+      wni !== "Ya" ||
+      ageNum < 18 ||
+      ageNum > 25 ||
+      activeML !== "Ya" ||
+      understandID !== "Ya" ||
+      colorBlind !== "Tidak"
+    ) {
+      document.getElementById("ineligible-reason").textContent =
+        "Terima kasih atas ketertarikan Anda. Berdasarkan kriteria penyaringan penelitian (WNI, usia 18–25 tahun, aktif bermain Mobile Legends 3 bulan terakhir, memahami Bahasa Indonesia, dan tidak memiliki gangguan penglihatan warna), Anda tidak melanjutkan ke tahap pengukuran berikutnya.";
+      showStep("step-ineligible");
+      return;
+    }
+
+    let gender = getRadioValue("gender");
+    if (gender === "Lainnya") {
+      const other = document.getElementById("gender-other").value.trim();
+      if (other) gender = "Lainnya: " + other;
+    }
+
+    let education = getRadioValue("education");
+    if (education === "Lainnya") {
+      const other = document.getElementById("education-other").value.trim();
+      if (other) education = "Lainnya: " + other;
+    }
+
+    let activity = getRadioValue("activity");
+    if (activity === "Lainnya") {
+      const other = document.getElementById("activity-other").value.trim();
+      if (other) activity = "Lainnya: " + other;
+    }
+
+    const modeChecks = Array.from(document.querySelectorAll('input[name="mlModes"]:checked')).map(cb => {
+      if (cb.value === "Lainnya") {
+        const other = document.getElementById("modes-other").value.trim();
+        return other ? "Lainnya: " + other : "Lainnya";
+      }
+      return cb.value;
+    });
+
+    let distraction = getRadioValue("distraction");
+    if (distraction === "Ya") {
+      const detail = document.getElementById("distraction-detail").value.trim();
+      if (detail) distraction = "Ya: " + detail;
+    }
+
+    surveyPayload.demographics = {
+      wni: wni,
+      initials: initials,
+      age: ageNum,
+      activeML: activeML,
+      understandID: understandID,
+      colorBlind: colorBlind,
+      gender: gender,
+      education: education,
+      activity: activity,
+      domicile: document.getElementById("domicile").value.trim(),
+      mlDuration: getRadioValue("mlDuration"),
+      mlDaysPerWeek: getRadioValue("mlDaysPerWeek"),
+      mlHoursPerDay: getRadioValue("mlHoursPerDay"),
+      mlModes: modeChecks.join(", "),
+      mlSocial: getRadioValue("mlSocial"),
+      mlRank: getRadioValue("mlRank"),
+      sleepHours: getRadioValue("sleepHours"),
+      currentState: getRadioValue("currentState"),
+      caffeine: getRadioValue("caffeine"),
+      distraction: distraction
+    };
+
+    showStep("step-gas");
+  }
+
+  function submitGAS() {
+    const errEl = document.getElementById("gas-error");
+    errEl.textContent = "";
+
+    const answers = [];
+    for (let i = 0; i < 21; i++) {
+      const val = getRadioValue(`gas_${i}`);
+      answers.push(val ? Number(val) : "");
+    }
+
+    surveyPayload.gas21 = answers;
+    showStep("step-stroop-intro");
+  }
+
+  // LOGIKA STROOP TASK (5 LATIHAN + 40 UTAMA, 2000 MS MAX, 500 MS JEDA)
+  const COLORS = [
+    { name: "MERAH", hex: "#ef4444" },
+    { name: "BIRU", hex: "#3b82f6" },
+    { name: "HIJAU", hex: "#22c55e" },
+    { name: "KUNING", hex: "#eab308" }
+  ];
+
+  const KEY_MAP = { "d": "MERAH", "f": "BIRU", "j": "HIJAU", "k": "KUNING" };
+  const MAX_STIMULUS_MS = 2000;
+  const ISI_MS = 500;
+
+  let phase = "practice";
+  let trialList = [];
+  let currentIndex = 0;
+  let trialStartTime = 0;
+  let awaitingResponse = false;
+  let stimulusTimer = null;
+  let recordedData = [];
+
+  function detectDevice() {
+    return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop/Laptop";
+  }
+
+  function generateTrials(count) {
+    let trials = [];
+    for (let i = 0; i < count; i++) {
+      const isCongruent = i % 2 === 0;
+      const ink = COLORS[Math.floor(Math.random() * COLORS.length)];
+      let wordObj = ink;
+      if (!isCongruent) {
+        const others = COLORS.filter(c => c.name !== ink.name);
+        wordObj = others[Math.floor(Math.random() * others.length)];
+      }
+      trials.push({
+        word: wordObj.name,
+        inkColor: ink.name,
+        hex: ink.hex,
+        condition: isCongruent ? "Congruent" : "Incongruent"
+      });
+    }
+    return trials.sort(() => Math.random() - 0.5);
+  }
+
+  function startStroopPractice() {
+    phase = "practice";
+    trialList = generateTrials(5);
+    currentIndex = 0;
+    showStep("step-stroop-task");
+    runInterTrialInterval();
+  }
+
+  function startStroopMain() {
+    phase = "main";
+    trialList = generateTrials(40);
+    currentIndex = 0;
+    recordedData = [];
+    showStep("step-stroop-task");
+    runInterTrialInterval();
+  }
+
+  function runInterTrialInterval() {
+    if (currentIndex >= trialList.length) {
+      if (phase === "practice") {
+        showStep("step-stroop-transition");
+      } else {
+        finishAll();
+      }
+      return;
+    }
+
+    awaitingResponse = false;
+    const stimEl = document.getElementById("stimulus");
+    stimEl.textContent = "+";
+    stimEl.style.color = "#666666";
+
+    const label = phase === "practice" ? "Latihan" : "Percobaan Utama";
+    document.getElementById("trial-counter").textContent = `${label}: ${currentIndex + 1} / ${trialList.length}`;
+
+    setTimeout(showStimulus, ISI_MS);
+  }
+
+  function showStimulus() {
+    const current = trialList[currentIndex];
+    const stimEl = document.getElementById("stimulus");
+    stimEl.textContent = current.word;
+    stimEl.style.color = current.hex;
+
+    trialStartTime = performance.now();
+    awaitingResponse = true;
+
+    stimulusTimer = setTimeout(() => {
+      if (awaitingResponse) {
+        recordAndAdvance("TIMEOUT", MAX_STIMULUS_MS);
+      }
+    }, MAX_STIMULUS_MS);
+  }
+
+  function handleResponse(selectedColor) {
+    if (!awaitingResponse) return;
+    clearTimeout(stimulusTimer);
+    const rt = Math.round(performance.now() - trialStartTime);
+    recordAndAdvance(selectedColor, rt);
+  }
+
+  function recordAndAdvance(response, rt) {
+    awaitingResponse = false;
+    const current = trialList[currentIndex];
+
+    if (phase === "main") {
+      recordedData.push({
+        trialNumber: currentIndex + 1,
+        word: current.word,
+        inkColor: current.inkColor,
+        condition: current.condition,
+        response: response,
+        accuracy: response === current.inkColor ? 1 : 0,
+        rt: rt
+      });
+    }
+
+    currentIndex++;
+    runInterTrialInterval();
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const key = e.key.toLowerCase();
+    if (KEY_MAP[key] && awaitingResponse) {
+      handleResponse(KEY_MAP[key]);
+    }
+  });
+
+  function computeStroopSummary(trials) {
+    let correctCount = 0;
+    let timeoutCount = 0;
+    let congRTs = [];
+    let incongRTs = [];
+    let allCorrectRTs = [];
+
+    trials.forEach(t => {
+      if (t.response === "TIMEOUT") timeoutCount++;
+      if (t.accuracy === 1) {
+        correctCount++;
+        allCorrectRTs.push(t.rt);
+        if (t.condition === "Congruent") congRTs.push(t.rt);
+        if (t.condition === "Incongruent") incongRTs.push(t.rt);
+      }
+    });
+
+    const avg = arr => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : "-";
+    const meanCong = avg(congRTs);
+    const meanIncong = avg(incongRTs);
+    const meanAll = avg(allCorrectRTs);
+    const stroopEffect = (typeof meanIncong === "number" && typeof meanCong === "number")
+      ? (meanIncong - meanCong)
+      : "-";
+    const accuracyPct = Number(((correctCount / trials.length) * 100).toFixed(1));
+
+    return {
+      totalTrials: trials.length,
+      correctCount,
+      accuracyPct,
+      timeoutCount,
+      meanCorrectRT: meanAll === "-" ? "" : meanAll,
+      meanCongruentRT: meanCong === "-" ? "" : meanCong,
+      meanIncongruentRT: meanIncong === "-" ? "" : meanIncong,
+      stroopEffect: stroopEffect === "-" ? "" : stroopEffect,
+      display: { meanCong, meanIncong, meanAll, stroopEffect }
+    };
+  }
+
+  function finishAll() {
+    showStep("step-end");
+    const summary = computeStroopSummary(recordedData);
+
+    // Tampilkan tabel hasil sederhana untuk responden
+    const tbody = document.getElementById("summary-tbody");
+    tbody.innerHTML = `
+      <tr><td>Inisial Responden</td><td>${surveyPayload.demographics.initials}</td></tr>
+      <tr><td>Total Percobaan Utama</td><td>${summary.totalTrials} percobaan</td></tr>
+      <tr><td>Jawaban Benar & Akurasi</td><td>${summary.correctCount} / ${summary.totalTrials} (${summary.accuracyPct}%)</td></tr>
+      <tr><td>Rata-rata Kecepatan Respons (Semua Benar)</td><td>${summary.display.meanAll} ms</td></tr>
+      <tr><td>Rata-rata RT Kondisi Kongruen (Warna = Kata)</td><td>${summary.display.meanCong} ms</td></tr>
+      <tr><td>Rata-rata RT Kondisi Inkonkruen (Warna ≠ Kata)</td><td>${summary.display.meanIncong} ms</td></tr>
+      <tr><td>Efek Stroop (Selisih Inkonkruen − Kongruen)</td><td>${summary.display.stroopEffect} ms</td></tr>
+    `;
+    document.getElementById("summary-container").classList.remove("hidden");
+
+    const finalPayload = {
+      device: detectDevice(),
+      consent: surveyPayload.consent,
+      demographics: surveyPayload.demographics,
+      gas21: surveyPayload.gas21,
+      stroopSummary: {
+        totalTrials: summary.totalTrials,
+        correctCount: summary.correctCount,
+        accuracyPct: summary.accuracyPct,
+        timeoutCount: summary.timeoutCount,
+        meanCorrectRT: summary.meanCorrectRT,
+        meanCongruentRT: summary.meanCongruentRT,
+        meanIncongruentRT: summary.meanIncongruentRT,
+        stroopEffect: summary.stroopEffect
+      },
+      trials: recordedData
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(finalPayload)
+    })
+    .then(() => {
+      document.getElementById("save-status").textContent =
+        "Data kuesioner dan hasil Tugas Stroop Anda telah berhasil direkam. Anda dapat menutup halaman ini.";
+    })
+    .catch(err => {
+      document.getElementById("save-status").textContent =
+        "Terjadi gangguan jaringan saat mengirim data: " + err;
+    });
+  }
 </script>
+
+</body>
+</html>
 </body></html>
